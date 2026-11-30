@@ -4,7 +4,7 @@ Build a real **Kotlin Multiplatform** app — Android and iOS from one `commonMa
 preview — from a plain-language description, without leaving your agent. Your agent drives the
 hosted KMPilot conductor over MCP, watches the build, and hands you back links you can open.
 
-KMPilot is **invite-only**. You need an account and an access token; see *Getting a token* below.
+KMPilot is **invite-only**. You need an account and an access token; see _Getting a token_ below.
 
 ## Claude Code
 
@@ -22,7 +22,7 @@ just ask in your own words: the skills carry their own triggers.
 ## Codex, Cursor, and the other Agent Skills hosts
 
 ```
-codex mcp add kmpilot -- npx -y @kmpilot/mcp-server
+codex mcp add kmpilot -- npx -y github:kmpilot-dev/kmpilot-mcp-server
 npx skills add kmpilot-dev/kmpilot-mcp-server
 ```
 
@@ -46,8 +46,10 @@ The conductor speaks JSON-RPC 2.0 over a single `POST`. Point your client at it 
 }
 ```
 
-Or run the bridge over stdio — `npx -y @kmpilot/mcp-server`, with `KMPILOT_TOKEN` set — for a client
-that installs an MCP server by command rather than by URL.
+Or run the bridge over stdio, for a client that installs an MCP server by command rather than by
+URL: `npx -y github:kmpilot-dev/kmpilot-mcp-server`, with `KMPILOT_TOKEN` set (and `KMPILOT_URL` if
+you are pointing at a conductor of your own). This repository _is_ that package; it is not on npm
+yet, so install it from here rather than by name.
 
 ## Getting a token
 
@@ -63,22 +65,22 @@ re-checks the allow-list**, so a token cannot outlive the invite behind it.
 
 ## What the agent can do
 
-| | |
-| --- | --- |
-| `list_apps` | every app you have, with its build status |
-| `create_app` | an app from a prompt; returns its id. Not built yet |
-| `propose_spec` | reads a prompt into archetype + stories + acceptance criteria. Costs model calls |
-| `accept_spec` | persists the spec the app is built against |
-| `start_build` | starts the build and returns immediately |
-| `app_status` | `new`, `spec_ready`, `building`, `built`, `failed`, `interrupted` |
-| `app_spec` | the accepted spec: the stories and criteria this app was built against |
-| `stop_build` | asks a running build to stop at its next yield point |
-| `app_links` | **every way to open the app**, as absolute links, each saying where it works from |
-| `preview_url` | the browser preview as a conductor-relative path |
-| `sync_to_github` | a private repo in your account, CI secrets, and the push that starts the device builds |
-| `ci_status` | the iOS and Android runs, plus the Appetize URLs that run the app on a device |
-| `rerun_device_builds` | re-runs both device builds with no code change |
-| `install_link` | a signed, expiring APK URL for a phone to scan — on the conductor's own network |
+|                       |                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `list_apps`           | every app you have, with its build status                                              |
+| `create_app`          | an app from a prompt; returns its id. Not built yet                                    |
+| `propose_spec`        | reads a prompt into archetype + stories + acceptance criteria. Costs model calls       |
+| `accept_spec`         | persists the spec the app is built against                                             |
+| `start_build`         | starts the build and returns immediately                                               |
+| `app_status`          | `new`, `spec_ready`, `building`, `built`, `failed`, `interrupted`                      |
+| `app_spec`            | the accepted spec: the stories and criteria this app was built against                 |
+| `stop_build`          | asks a running build to stop at its next yield point                                   |
+| `app_links`           | **every way to open the app**, as absolute links, each saying where it works from      |
+| `preview_url`         | the browser preview as a conductor-relative path                                       |
+| `sync_to_github`      | a private repo in your account, CI secrets, and the push that starts the device builds |
+| `ci_status`           | the iOS and Android runs, plus the Appetize URLs that run the app on a device          |
+| `rerun_device_builds` | re-runs both device builds with no code change                                         |
+| `install_link`        | a signed, expiring APK URL for a phone to scan — on the conductor's own network        |
 
 The usual order: `create_app` → `propose_spec` → `accept_spec` → `start_build` → poll `app_status`
 → `app_links`.

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "support@kmpilot.dev",
+    "name": "Integrallis Software",
+    "url": "https://kmpilot.dev"
+  },
+  "description": "Build a real Kotlin Multiplatform app (Android + iOS, one commonMain) from a prompt, watch the build, and get working links to open it — in a browser or on a real device. Drives the hosted KMPilot conductor over MCP. Invite-only.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KMPilot",
+        "longDescription": "Describe an app and get a real Kotlin Multiplatform one: Android and iOS from a single commonMain, with owned tests and a browser preview. KMPilot writes the spec, builds story by story behind its own gates, and hands back links to open the app in a browser or run it on a real device. A build takes 23-37 minutes, so it starts the work and reports progress rather than blocking.",
+        "shortDescription": "Prompt to a real mobile app"
+      }
+    }
+  },
+  "homepage": "https://kmpilot.dev",
+  "keywords": [
+    "kotlin",
+    "kmp",
+    "compose-multiplatform",
+    "android",
+    "ios",
+    "app-generation",
+    "mcp"
+  ],
+  "license": "MIT",
+  "name": "kmpilot",
+  "repository": "https://github.com/kmpilot-dev/kmpilot-mcp-server",
+  "version": "0.1.0"
+}
