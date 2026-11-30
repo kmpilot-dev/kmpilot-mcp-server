@@ -21,8 +21,8 @@ from their output alone:
 - `preview_url` returns a **relative path** — the studio prefixes it with its own base. You have no
   base to prefix with, so it is not something you can hand over.
 - the Appetize URLs are inside `ci_status`, behind a GitHub token.
-- `install_link` is a **LAN** URL: a dev-mode sideload that only works from the network the
-  conductor is on.
+- `install_link` has to FETCH the APK from the user's CI first, so it needs their GitHub token;
+  `app_links` reports whether one is ready rather than fetching it.
 
 `app_links` also returns an `unavailable` list **with a reason for each**. Pass the reason on.
 "Not synced to GitHub" and "pass a GitHub token" are different problems with different fixes, and
@@ -33,8 +33,9 @@ guessing between them sends the person to the wrong one.
 - **browser preview** — anywhere the conductor is reachable. This is the link to send by default.
 - **Appetize (iOS / Android)** — anywhere. Appetize hosts the device, so this is the one that works
   for a person on another network, and the only device path for a hosted conductor.
-- **APK install link** — the conductor's own network only. Offer it for a phone on the same Wi-Fi
-  and say that plainly; do not send it to someone remote.
+- **APK install link** — a real install on the user's own phone, not a hosted emulator. READ ITS
+  `reachable_from`: on a hosted conductor it works from anywhere, and a conductor with no public
+  base says so in that field. Never assume which one you have — pass on what it told you.
 
 ## The device loop, when there are no device links yet
 
@@ -51,7 +52,8 @@ without saying so.
 3. `app_links(project_id, github_token)` — once CI has published, the device links appear here.
 4. `rerun_device_builds(project_id, github_token)` — re-runs both builds with no code change. Also
    how a newly added Appetize token takes effect. Idempotent.
-5. `install_link(project_id, github_token)` — the signed, expiring APK URL for a QR scan, LAN only.
+5. `install_link(project_id, github_token)` — fetches the APK from CI and mints the signed,
+   expiring URL that installs it. Hand over its `reachable_from` with the link.
 
 If `ci_status` shows a red run, give them the Actions run URL it returns. That is the log; do not
 speculate about the cause from the status alone.
