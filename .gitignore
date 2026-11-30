@@ -1,1 +1,5 @@
 node_modules/
+# dist/ IS published: the bridge ships compiled so an install needs no TypeScript toolchain.
+# A global ignore of `dist/` on the publishing machine already dropped it once, which is why
+# scripts/publish_agent_plugin.py force-adds it.
+!dist/
