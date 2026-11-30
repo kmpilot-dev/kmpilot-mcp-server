@@ -1,10 +1,11 @@
 {
   "name": "@kmpilot/mcp-server",
   "version": "0.1.0",
-  "description": "stdio bridge to a KMPilot conductor's MCP endpoint \u2014 for Codex, Cursor and any client that installs an MCP server by command rather than by URL",
+  "description": "stdio bridge to a KMPilot conductor's MCP endpoint — for Codex, Cursor and any client that installs an MCP server by command rather than by URL",
   "license": "MIT",
   "type": "module",
   "bin": {
+    "mcp-server": "dist/index.js",
     "kmpilot-mcp-server": "dist/index.js"
   },
   "files": [
