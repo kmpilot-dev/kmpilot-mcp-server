@@ -1,0 +1,36 @@
+{
+  "author": {
+    "email": "support@kmpilot.dev",
+    "name": "Integrallis Software",
+    "url": "https://kmpilot.dev"
+  },
+  "description": "Build a real Kotlin Multiplatform app (Android + iOS, one commonMain) from a prompt, watch the build, and get working links to open it — in a browser or on a real device. Drives the hosted KMPilot conductor over MCP. Invite-only.",
+  "homepage": "https://kmpilot.dev",
+  "keywords": [
+    "kotlin",
+    "kmp",
+    "compose-multiplatform",
+    "android",
+    "ios",
+    "app-generation",
+    "mcp"
+  ],
+  "license": "MIT",
+  "name": "kmpilot",
+  "repository": "https://github.com/kmpilot-dev/kmpilot-mcp-server",
+  "userConfig": {
+    "KMPILOT_TOKEN": {
+      "description": "Account -> Agents -> Create token on kmpilot.dev. Shown once; the server keeps only its SHA-256.",
+      "sensitive": true,
+      "title": "KMPilot access token",
+      "type": "string"
+    },
+    "KMPILOT_URL": {
+      "default": "https://api.kmpilot.dev/mcp",
+      "description": "Leave as-is for the hosted conductor, or http://127.0.0.1:8000/mcp for one you are running.",
+      "title": "Conductor URL",
+      "type": "string"
+    }
+  },
+  "version": "0.1.0"
+}

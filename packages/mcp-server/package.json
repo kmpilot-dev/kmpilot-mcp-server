@@ -1,0 +1,26 @@
+{
+  "name": "@kmpilot/mcp-server",
+  "version": "0.1.0",
+  "description": "stdio bridge to a KMPilot conductor's MCP endpoint \u2014 for Codex, Cursor and any client that installs an MCP server by command rather than by URL",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "kmpilot-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.18.8"
+  }
+}

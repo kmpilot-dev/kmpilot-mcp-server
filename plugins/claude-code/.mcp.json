@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kmpilot": {
+      "headers": {
+        "Authorization": "Bearer ${KMPILOT_TOKEN}"
+      },
+      "type": "http",
+      "url": "${KMPILOT_URL}"
+    }
+  }
+}
